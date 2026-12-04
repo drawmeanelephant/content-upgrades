@@ -1,0 +1,74 @@
+{
+  "format_id": "boris-content-audit-findings",
+  "schema_version": 1,
+  "tool": {
+    "name": "boris-content-audit",
+    "version": "0.3.0",
+    "release_id": "boris-content-audit/0.3.0"
+  },
+  "run": {
+    "id": "filed-2026-12-03-example",
+    "repository": "drawmeanelephant/filed.fyi",
+    "content_root": "content",
+    "revision": "4e70340"
+  },
+  "rule_pack": {
+    "id": "filed-editorial-rules",
+    "version": "1",
+    "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "rules": [
+      {
+        "id": "filed.repeated-manual-refrain",
+        "rationale": "The sentence 'The manual stands unchanged' closes many reference-companion haikus. Review whether the repetition is an intentional refrain or generic boilerplate before changing any record."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "filed/repeated-boilerplate/manual-stands-unchanged",
+      "rule": {
+        "id": "filed.repeated-manual-refrain",
+        "version": "1",
+        "module": "text.repeated-sentences",
+        "module_version": "1",
+        "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "blocking_intent": "advisory"
+      },
+      "evidence": {
+        "class": "repeated_boilerplate",
+        "provenance": "rule-pack"
+      },
+      "measurements": {
+        "occurrence_count": 3,
+        "distinct_record_count": 3,
+        "passage_bytes": 29
+      },
+      "population": {
+        "physical": {
+          "occurrences": 3,
+          "records": 3
+        },
+        "logical": null
+      },
+      "exceptions": [],
+      "occurrences": [
+        {
+          "path": "content/haikus/hai-fref-0810-dsl.md",
+          "record_id": "haikus/HAI-FREF-0810-DSL",
+          "span": {
+            "start": {
+              "byte": 217,
+              "line": 15,
+              "column": 1
+            },
+            "end": {
+              "byte": 246,
+              "line": 15,
+              "column": 30
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

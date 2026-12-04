@@ -84,6 +84,7 @@ const commands = [_]Command{
     .{ .name = "publish-check", .usage = "publish-check <doc_id|file> [--as <path>]", .summary = "stage md doc in boris site; exit 1 unless ok", .run = .{ .custom = @import("tools/publish_check.zig").cli } },
     .{ .name = "density", .usage = "density <doc_id|file>", .summary = "formatting-density score (markdown)", .run = .{ .custom = @import("tools/density.zig").cmd } },
     .{ .name = "audit", .usage = "audit <dir> [options]", .summary = "corpus density audit over a tree (read-only)", .run = .{ .custom = @import("tools/audit.zig").cli } },
+    .{ .name = "upgrade-candidates", .usage = "upgrade-candidates <findings.json|-> [options]", .summary = "map audit findings to a review worklist", .run = .{ .custom = @import("tools/upgrade_candidates.zig").cli } },
     .{ .name = "ratchet", .usage = "ratchet <id> [options]", .summary = "values-only density ratchet", .run = .{ .tool = .{ .tool = "knap_ratchet", .key = "template_id" } } },
     .{ .name = "ratchet-eval", .usage = "ratchet-eval [--corpus f]", .summary = "ratchet climb table (eval/ratchet.json)", .run = .{ .custom = @import("ratchet.zig").cmdEval } },
     .{ .name = "eval", .usage = "eval [--corpus f] [--backend k]", .summary = "seeded-breakage convergence", .run = .{ .custom = cmdEval } },
@@ -127,6 +128,8 @@ const usage_tail =
     \\  --below <s|band>        audit: list docs whose total is under s (a policy band.min wins)
     \\  --jsonl <file>          audit: per-doc rows to file (default stdout)
     \\  --policy <file> | --no-policy   audit: collection policy (default $KNAP_POLICY, else knap-policy.json in or above <dir>)
+    \\  --policy <file>           upgrade-candidates: collection policy facts to copy into the worklist
+    \\  --occurrences <file>      upgrade-candidates: occurrence-group sidecar artifact
     \\  --as <path>             publish-check: staged source path (raw profile)
     \\  --normalize, --report   declaude: fold lookalikes to ASCII (lossy) | detect only, rewrite nothing
     \\  --dry-run | --apply --out <file>   doc-voice: dry-run (default) or write the patched doc to --out (never into content/)
@@ -660,6 +663,7 @@ test {
     _ = @import("structhash.zig");
     _ = @import("tools.zig");
     _ = @import("tools/audit.zig");
+    _ = @import("tools/upgrade_candidates.zig");
     _ = @import("tools/boris_ask.zig");
     _ = @import("tools/boris_check.zig");
     _ = @import("tools/common.zig");

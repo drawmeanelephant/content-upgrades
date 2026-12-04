@@ -1,0 +1,44 @@
+{
+  "format_id": "boris-content-audit-occurrence-groups",
+  "schema_version": 1,
+  "groups": [
+    {
+      "finding_id": "filed/repeated-boilerplate/manual-stands-unchanged",
+      "group_kind": "physical",
+      "occurrences": [
+        {
+          "path": "content/haikus/hai-fref-0130-ocvh.md",
+          "record_id": "haikus/HAI-FREF-0130-OCVH",
+          "span": {
+            "start": {
+              "byte": 314,
+              "line": 15,
+              "column": 1
+            },
+            "end": {
+              "byte": 343,
+              "line": 15,
+              "column": 30
+            }
+          }
+        },
+        {
+          "path": "content/haikus/hai-fref-0110-dacs.md",
+          "record_id": "haikus/HAI-FREF-0110-DACS",
+          "span": {
+            "start": {
+              "byte": 296,
+              "line": 15,
+              "column": 1
+            },
+            "end": {
+              "byte": 325,
+              "line": 15,
+              "column": 30
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

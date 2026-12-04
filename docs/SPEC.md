@@ -205,6 +205,16 @@ Seventeen tools, in `tools/list` order:
   ratcheted `data` object it returns insert fragments — the rendered block
   for each newly filled canon slot plus the doc anchor it writes back to.
 
+## Source-audit consumption boundary
+
+Extensible source inspection belongs to `boris-content-audit`. Content
+Upgrades consumes its findings as transformation candidates through the
+read-only `upgrade-candidates` mapper: evidence, rationale, measurements,
+exact spans, population grouping, exceptions, and provenance cross the
+boundary; detection and population inference do not. `knap-mcp audit` remains
+a transformation-oriented density/policy report, not canonical audit truth.
+The consumer contract is `docs/audit-consumption.md`.
+
 ## Engine contract
 
 - Engines: **k4o** main — knap-faithful, byte-compatible with knap 0.6.0;
