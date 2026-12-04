@@ -113,6 +113,13 @@ empty `regions` list. Verse (hard-broken lines: haiku, limerick stanzas)
 is its own region, so a collection can allow `paragraphs` and still keep
 its verse frozen.
 
+## Audit evidence as constraint
+
+`knap-mcp upgrade-candidates` can annotate source-audit candidates with the
+same collection facts: score bands, non-default signal rules, and voice
+grants. Audit evidence may inform a human's later policy edit, but the mapper
+never derives or rewrites policy. See `docs/audit-consumption.md`.
+
 ## Audit report under a policy
 
 - **JSONL rows** get a `policy` field:

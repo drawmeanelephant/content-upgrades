@@ -24,7 +24,9 @@ path can ask for a template-region patch, which the engine must render again.
 
 The same toolchain also supports existing Markdown: read-only corpus audits,
 confined ingestion, extraction into template data, and policy-gated voice passes.
-Those paths keep source-tree writes separate from generated artifacts.
+A separate consumer boundary maps extensible source-audit findings into
+human-reviewable upgrade worklists without rerunning detection or mutating
+source. Those paths keep source-tree writes separate from generated artifacts.
 
 ## Run the demo without an API account
 

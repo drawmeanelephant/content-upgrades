@@ -76,6 +76,7 @@ knap-mcp boris-check "Does AcmeDB have managed backups?"
 knap-mcp publish-check doc-<id>                 # stage into the boris site; exit 1 unless ok
 knap-mcp density doc-<id>                       # formatting-density score (markdown)
 knap-mcp audit <dir> [options]                  # corpus density audit over a tree (read-only)
+knap-mcp upgrade-candidates <findings.json|-> [options]   # audit findings -> review worklist
 knap-mcp ratchet release-notes -d data/release-notes.min.json --backend mock
 knap-mcp ratchet-eval                           # ratchet climb table (eval/ratchet.json)
 knap-mcp eval --corpus eval/seeds.json --backend mock   # convergence table
@@ -142,11 +143,24 @@ ceiling, plateau, stalled, `--max-iters` (default 6) or the call budget.
 The `grounded` response field describes that mode, not a general fact-check grade.
 `ratchet-eval` runs the corpus in `eval/ratchet.json`.
 
+`knap-mcp upgrade-candidates` is the offline consumer boundary for
+extensible `boris-content-audit` findings. It maps emitted findings and
+occurrence groups to a human-reviewable upgrade worklist, preserving rule
+rationale, measurements, population facts, exceptions, provenance, and exact
+source spans. It never inspects source files, re-runs detection, calls a
+model, or mutates content. The contract and a Filed example are in
+[`../docs/audit-consumption.md`](../docs/audit-consumption.md). `knap-mcp
+audit` remains the transformation-oriented density/policy report; it is not
+canonical source-audit truth.
+
 ## Threat model
 
 The MCP surface is not a filesystem API. What it can reach:
 
-- **Reads.** `knap_ingest` is confined to a `content/` tree — relative
+- **Reads.** CLI-only corpus commands (`audit`, `upgrade-candidates`) read
+  the explicit operator-supplied files named on argv. `upgrade-candidates`
+  treats paths inside findings as evidence coordinates and never opens them.
+  `knap_ingest` is confined to a `content/` tree — relative
   paths only, no `..`; `anywhere` (MCP arg) / `--anywhere` (CLI) opts
   out for operators. `knap_doc_voice`'s `policy`/`replies` args still
   read server-local files by name. `doc_id`s read only the artifact
